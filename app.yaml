@@ -1,0 +1,15 @@
+command:
+  - "uvicorn"
+  - "server.app:app"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "$DATABRICKS_APP_PORT"
+
+env:
+  - name: ENV
+    value: "production"
+  - name: LAKEBASE_INSTANCE_NAME
+    value: "lakebase-app-instance"
+  - name: LAKEBASE_DATABASE_NAME
+    value: "databricks_postgres"

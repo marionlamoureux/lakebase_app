@@ -1,0 +1,34 @@
+bundle:
+  name: lakebase-app
+
+workspace:
+  host: https://fevm-agent-demo-marion.cloud.databricks.com
+
+resources:
+  apps:
+    lakebase_app:
+      name: lakebase-app
+      description: "CRUD API backed by Databricks Lakebase Provisioned"
+      source_code_path: .
+
+      config:
+        command:
+          - "uvicorn"
+          - "server.app:app"
+          - "--host"
+          - "0.0.0.0"
+          - "--port"
+          - "$DATABRICKS_APP_PORT"
+        env:
+          - name: ENV
+            value: "production"
+          - name: LAKEBASE_INSTANCE_NAME
+            value: "lakebase-app-instance"
+          - name: LAKEBASE_DATABASE_NAME
+            value: "databricks_postgres"
+
+      resources:
+        - name: lakebase
+          database:
+            instance: lakebase-app-instance
+            permission: READ_WRITE

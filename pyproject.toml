@@ -1,0 +1,18 @@
+[project]
+name = "lakebase-app"
+version = "0.1.0"
+description = "A FastAPI CRUD application backed by Databricks Lakebase Provisioned (managed PostgreSQL)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "sqlalchemy[asyncio]>=2.0",
+    "psycopg[binary]>=3.0",
+    "alembic>=1.13.0",
+    "databricks-sdk>=0.81.0",
+    "pydantic>=2.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
